@@ -29,7 +29,7 @@ import vmware.services.organization.repository.OrganizationRepository;
 class OrganizationControllerTest {
 
   @Container @ServiceConnection
-  static MongoDBContainer mongo = new MongoDBContainer("mongo:8.0.38");
+  static MongoDBContainer mongo = new MongoDBContainer("mongo:8.0.40");
 
   @Autowired RestTestClient client;
 
