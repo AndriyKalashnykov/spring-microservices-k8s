@@ -355,7 +355,7 @@ spec:
           type: RuntimeDefault
       containers:
         - name: mongodb
-          image: mongo:8.0.38
+          image: mongo:8.0.40
           securityContext:
             allowPrivilegeEscalation: false
             readOnlyRootFilesystem: false
