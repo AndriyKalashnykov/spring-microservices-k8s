@@ -35,9 +35,9 @@ addresses the following concerns:
 | Component | Version |
 |-----------|---------|
 | Java | 25 |
-| Spring Boot | 4.1.0 |
-| Spring Cloud | 2025.1.2 |
-| Spring Cloud Kubernetes | 5.x (via 2025.1.2) |
+| Spring Boot | 4.2.1 |
+| Spring Cloud | 2026.0.1 |
+| Spring Cloud Kubernetes | 5.x (via 2026.0.1) |
 | Spring Cloud Gateway Server WebMVC | 5.0.x |
 | RestClient + @HttpExchange | Spring 7.x (native) |
 | Micrometer Tracing | OpenTelemetry bridge (`micrometer-tracing-bridge-otel`) |
