@@ -70,7 +70,7 @@ make kind-undeploy # Remove services but keep the cluster running
 
 ## Tech Stack
 
-- Java 25 (LTS), Spring Boot 4.1, Spring Cloud Kubernetes (2025.1.2)
+- Java 25 (LTS), Spring Boot 4.2, Spring Cloud Kubernetes (2026.0.1)
 - RestClient with @HttpExchange (inter-service communication)
 - Micrometer Tracing + OpenTelemetry OTLP exporter → Jaeger 2.19 (OTel-Collector-based; in-cluster, `observability` namespace; UI exposed via LoadBalancer Service on :16686 — cloud-provider-kind allocates the IP, `make jaeger-open`)
 - Maven multi-module build
