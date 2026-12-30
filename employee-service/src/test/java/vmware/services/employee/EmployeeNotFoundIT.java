@@ -48,15 +48,14 @@ class EmployeeNotFoundIT {
         .expectStatus()
         .isOk()
         .expectBody(Employee.class)
-        .value(
-            body -> {
-              assertThat(body.getId()).isEqualTo(id);
-              assertThat(body.getName()).isEqualTo("Alice");
-              assertThat(body.getOrganizationId()).isEqualTo(1L);
-              assertThat(body.getDepartmentId()).isEqualTo(1L);
-              assertThat(body.getAge()).isEqualTo(30);
-              assertThat(body.getPosition()).isEqualTo("engineer");
-            });
+        .value(body -> {
+          assertThat(body.getId()).isEqualTo(id);
+          assertThat(body.getName()).isEqualTo("Alice");
+          assertThat(body.getOrganizationId()).isEqualTo(1L);
+          assertThat(body.getDepartmentId()).isEqualTo(1L);
+          assertThat(body.getAge()).isEqualTo(30);
+          assertThat(body.getPosition()).isEqualTo("engineer");
+        });
   }
 
   @Test

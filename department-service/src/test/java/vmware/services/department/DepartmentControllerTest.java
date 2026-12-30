@@ -54,11 +54,10 @@ class DepartmentControllerTest {
         .expectStatus()
         .isOk()
         .expectBody(Department.class)
-        .value(
-            body -> {
-              assertThat(body).isNotNull();
-              assertThat(body.getName()).isEqualTo("Engineering");
-            });
+        .value(body -> {
+          assertThat(body).isNotNull();
+          assertThat(body.getName()).isEqualTo("Engineering");
+        });
   }
 
   @Test
@@ -88,10 +87,9 @@ class DepartmentControllerTest {
         .expectStatus()
         .isOk()
         .expectBody(Department[].class)
-        .value(
-            body -> {
-              assertThat(body).hasSize(1);
-              assertThat(body[0].getName()).isEqualTo("Engineering");
-            });
+        .value(body -> {
+          assertThat(body).hasSize(1);
+          assertThat(body[0].getName()).isEqualTo("Engineering");
+        });
   }
 }

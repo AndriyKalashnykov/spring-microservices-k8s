@@ -117,15 +117,14 @@ class OrganizationDeepFanOutIT {
         .expectStatus()
         .isOk()
         .expectBody(Organization.class)
-        .value(
-            body -> {
-              assertThat(body.getName()).isEqualTo("MegaCorp");
-              assertThat(body.getDepartments()).hasSize(2);
-              assertThat(body.getDepartments())
-                  .extracting("name")
-                  .containsExactlyInAnyOrder("Engineering", "Marketing");
-              assertThat(body.getDepartments().get(0).getEmployees()).hasSize(2);
-            });
+        .value(body -> {
+          assertThat(body.getName()).isEqualTo("MegaCorp");
+          assertThat(body.getDepartments()).hasSize(2);
+          assertThat(body.getDepartments())
+              .extracting("name")
+              .containsExactlyInAnyOrder("Engineering", "Marketing");
+          assertThat(body.getDepartments().get(0).getEmployees()).hasSize(2);
+        });
 
     // Verify the deep fan-out hit the department peer exactly once with the right shape.
     departmentStub.verify(

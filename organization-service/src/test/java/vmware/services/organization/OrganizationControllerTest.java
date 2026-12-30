@@ -60,11 +60,10 @@ class OrganizationControllerTest {
         .expectStatus()
         .isOk()
         .expectBody(Organization.class)
-        .value(
-            body -> {
-              assertThat(body).isNotNull();
-              assertThat(body.getName()).isEqualTo("MegaCorp");
-            });
+        .value(body -> {
+          assertThat(body).isNotNull();
+          assertThat(body.getName()).isEqualTo("MegaCorp");
+        });
   }
 
   @Test

@@ -46,12 +46,11 @@ class EmployeeControllerTest {
         .expectStatus()
         .isOk()
         .expectBody(Employee.class)
-        .value(
-            body -> {
-              assertThat(body).isNotNull();
-              assertThat(body.getName()).isEqualTo("Smith");
-              assertThat(body.getId()).isNotNull();
-            });
+        .value(body -> {
+          assertThat(body).isNotNull();
+          assertThat(body.getName()).isEqualTo("Smith");
+          assertThat(body.getId()).isNotNull();
+        });
   }
 
   @Test
@@ -81,11 +80,10 @@ class EmployeeControllerTest {
         .expectStatus()
         .isOk()
         .expectBody(Employee[].class)
-        .value(
-            body -> {
-              assertThat(body).hasSize(1);
-              assertThat(body[0].getName()).isEqualTo("Smith");
-            });
+        .value(body -> {
+          assertThat(body).hasSize(1);
+          assertThat(body[0].getName()).isEqualTo("Smith");
+        });
   }
 
   @Test
@@ -100,11 +98,10 @@ class EmployeeControllerTest {
         .expectStatus()
         .isOk()
         .expectBody(Employee[].class)
-        .value(
-            body -> {
-              assertThat(body).hasSize(1);
-              assertThat(body[0].getName()).isEqualTo("Smith");
-            });
+        .value(body -> {
+          assertThat(body).hasSize(1);
+          assertThat(body[0].getName()).isEqualTo("Smith");
+        });
   }
 
   @Test

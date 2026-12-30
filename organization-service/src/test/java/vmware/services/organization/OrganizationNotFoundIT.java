@@ -107,12 +107,11 @@ class OrganizationNotFoundIT {
         .expectStatus()
         .isOk()
         .expectBody(Organization.class)
-        .value(
-            body -> {
-              assertThat(body.getId()).isEqualTo(orgId);
-              assertThat(body.getName()).isEqualTo("MegaCorp");
-              assertThat(body.getAddress()).isEqualTo("Main Street");
-            });
+        .value(body -> {
+          assertThat(body.getId()).isEqualTo(orgId);
+          assertThat(body.getName()).isEqualTo("MegaCorp");
+          assertThat(body.getAddress()).isEqualTo("Main Street");
+        });
 
     // Plain GET /{id} performs no fan-out — neither peer is touched.
     departmentStub.verify(0, anyRequestedFor(anyUrl()));

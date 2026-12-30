@@ -104,14 +104,13 @@ class OrganizationWithDepartmentsIT {
         .expectStatus()
         .isOk()
         .expectBody(Organization.class)
-        .value(
-            body -> {
-              assertThat(body.getName()).isEqualTo("MegaCorp");
-              assertThat(body.getDepartments()).hasSize(2);
-              assertThat(body.getDepartments())
-                  .extracting("name")
-                  .containsExactlyInAnyOrder("Engineering", "Marketing");
-            });
+        .value(body -> {
+          assertThat(body.getName()).isEqualTo("MegaCorp");
+          assertThat(body.getDepartments()).hasSize(2);
+          assertThat(body.getDepartments())
+              .extracting("name")
+              .containsExactlyInAnyOrder("Engineering", "Marketing");
+        });
 
     departmentStub.verify(
         getRequestedFor(urlPathMatching("/organization/" + orgId))
