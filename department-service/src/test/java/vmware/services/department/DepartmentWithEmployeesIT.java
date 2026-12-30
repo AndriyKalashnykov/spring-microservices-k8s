@@ -103,15 +103,14 @@ class DepartmentWithEmployeesIT {
         .expectStatus()
         .isOk()
         .expectBody(Department[].class)
-        .value(
-            body -> {
-              assertThat(body).hasSize(1);
-              assertThat(body[0].getName()).isEqualTo("Engineering");
-              assertThat(body[0].getEmployees()).hasSize(2);
-              assertThat(body[0].getEmployees())
-                  .extracting("name")
-                  .containsExactlyInAnyOrder("Alice", "Bob");
-            });
+        .value(body -> {
+          assertThat(body).hasSize(1);
+          assertThat(body[0].getName()).isEqualTo("Engineering");
+          assertThat(body[0].getEmployees()).hasSize(2);
+          assertThat(body[0].getEmployees())
+              .extracting("name")
+              .containsExactlyInAnyOrder("Alice", "Bob");
+        });
 
     // Verify the HTTP call shape: correct method, path template, and Accept header.
     wireMock.verify(

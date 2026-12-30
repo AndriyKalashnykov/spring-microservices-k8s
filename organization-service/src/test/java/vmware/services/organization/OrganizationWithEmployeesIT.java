@@ -104,14 +104,13 @@ class OrganizationWithEmployeesIT {
         .expectStatus()
         .isOk()
         .expectBody(Organization.class)
-        .value(
-            body -> {
-              assertThat(body.getName()).isEqualTo("MegaCorp");
-              assertThat(body.getEmployees()).hasSize(2);
-              assertThat(body.getEmployees())
-                  .extracting("name")
-                  .containsExactlyInAnyOrder("Alice", "Bob");
-            });
+        .value(body -> {
+          assertThat(body.getName()).isEqualTo("MegaCorp");
+          assertThat(body.getEmployees()).hasSize(2);
+          assertThat(body.getEmployees())
+              .extracting("name")
+              .containsExactlyInAnyOrder("Alice", "Bob");
+        });
 
     employeeStub.verify(
         getRequestedFor(urlPathMatching("/organization/" + orgId))
@@ -134,11 +133,10 @@ class OrganizationWithEmployeesIT {
         .expectStatus()
         .isOk()
         .expectBody(Organization.class)
-        .value(
-            body -> {
-              assertThat(body.getName()).isEqualTo("MegaCorp");
-              assertThat(body.getEmployees()).isEmpty();
-            });
+        .value(body -> {
+          assertThat(body.getName()).isEqualTo("MegaCorp");
+          assertThat(body.getEmployees()).isEmpty();
+        });
 
     employeeStub.verify(
         getRequestedFor(urlPathMatching("/organization/" + orgId))

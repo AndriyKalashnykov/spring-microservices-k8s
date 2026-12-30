@@ -45,11 +45,10 @@ class OrganizationRepositoryIT {
     assertThat(repository.findById(saved.getId()))
         .isPresent()
         .get()
-        .satisfies(
-            o -> {
-              assertThat(o.getName()).isEqualTo("MegaCorp");
-              assertThat(o.getAddress()).isEqualTo("Main Street");
-            });
+        .satisfies(o -> {
+          assertThat(o.getName()).isEqualTo("MegaCorp");
+          assertThat(o.getAddress()).isEqualTo("Main Street");
+        });
   }
 
   @Test

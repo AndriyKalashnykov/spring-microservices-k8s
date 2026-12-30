@@ -49,12 +49,11 @@ class DepartmentNotFoundIT {
         .expectStatus()
         .isOk()
         .expectBody(Department.class)
-        .value(
-            body -> {
-              assertThat(body.getId()).isEqualTo(id);
-              assertThat(body.getName()).isEqualTo("Engineering");
-              assertThat(body.getOrganizationId()).isEqualTo(1L);
-            });
+        .value(body -> {
+          assertThat(body.getId()).isEqualTo(id);
+          assertThat(body.getName()).isEqualTo("Engineering");
+          assertThat(body.getOrganizationId()).isEqualTo(1L);
+        });
   }
 
   @Test

@@ -54,11 +54,10 @@ class EmployeeFinderIT {
         .expectStatus()
         .isOk()
         .expectBody(Employee[].class)
-        .value(
-            body ->
-                assertThat(body)
-                    .extracting(Employee::getName)
-                    .containsExactlyInAnyOrder("Alice", "Bob"));
+        .value(body ->
+            assertThat(body)
+                .extracting(Employee::getName)
+                .containsExactlyInAnyOrder("Alice", "Bob"));
   }
 
   @Test
@@ -82,11 +81,10 @@ class EmployeeFinderIT {
         .expectStatus()
         .isOk()
         .expectBody(Employee[].class)
-        .value(
-            body ->
-                assertThat(body)
-                    .extracting(Employee::getName)
-                    .containsExactlyInAnyOrder("Alice", "Bob", "Carol"));
+        .value(body ->
+            assertThat(body)
+                .extracting(Employee::getName)
+                .containsExactlyInAnyOrder("Alice", "Bob", "Carol"));
   }
 
   @Test
