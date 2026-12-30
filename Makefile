@@ -62,7 +62,7 @@ GJF_VERSION       := 2.0.0
 # Pinned in .mise.toml too; mise reads .nvmrc natively.
 NODE_VERSION      := $(shell cat .nvmrc 2>/dev/null || echo 22)
 # renovate: datasource=docker depName=plantuml/plantuml
-PLANTUML_VERSION    := 1.2026.10
+PLANTUML_VERSION    := 1.2026.9
 # renovate: datasource=docker depName=minlag/mermaid-cli
 MERMAID_CLI_VERSION := 12.0.1
 # This version is consumed ONLY as the container-image tag
@@ -296,15 +296,19 @@ $(DIAGRAM_STAMP):
 	@rm -f $(DIAGRAM_DIR)/out/.plantuml-*.stamp
 	@touch $@
 
+# Render as the calling user: the image's own uid cannot write into a checkout
+# owned by another uid (CI runners), and plantuml then exits 0 with "Cannot write
+# to file", which left diagrams-check comparing untouched PNGs. Removing the
+# target first and requiring it afterwards makes any silent failure loud.
 $(DIAGRAM_DIR)/out/%.png: $(DIAGRAM_DIR)/%.puml $(DIAGRAM_STAMP)
 	@mkdir -p $(DIAGRAM_DIR)/out
-	@docker run --rm -v "$(CURDIR)/$(DIAGRAM_DIR):/work" -w /work \
+	@rm -f $@
+	@docker run --rm --user "$$(id -u):$$(id -g)" \
+		-v "$(CURDIR)/$(DIAGRAM_DIR):/work" -w /work \
 		-e HOME=/tmp -e _JAVA_OPTIONS=-Duser.home=/tmp \
 		plantuml/plantuml:$(PLANTUML_VERSION) \
 		-tpng -o out $(notdir $<)
-	@docker run --rm -v "$(CURDIR)/$(DIAGRAM_DIR):/work" --entrypoint /bin/sh \
-		plantuml/plantuml:$(PLANTUML_VERSION) \
-		-c "chown -R $$(id -u):$$(id -g) /work/out" >/dev/null 2>&1 || true
+	@test -s $@ || { echo "ERROR: plantuml did not write $@"; exit 1; }
 
 #diagrams-check: @ Verify committed diagram PNGs match current .puml source (CI drift check)
 diagrams-check: diagrams

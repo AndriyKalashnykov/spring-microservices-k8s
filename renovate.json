@@ -170,6 +170,12 @@
       "automerge": false
     },
     {
+      "description": "Cap PlantUML at 1.2026.9: 1.2026.10 renders a deprecation banner into every C4 diagram because C4-PlantUML v2.14.0 declares NEW_C4_STYLE/ROUNDED_STYLE/NO_LAY_ROTATE without '$'. Remove the cap once a C4-PlantUML release fixes plantuml-stdlib/C4-PlantUML#422. No automerge: a renderer bump needs `make diagrams` and committed PNGs before diagrams-check passes.",
+      "matchPackageNames": ["plantuml/plantuml"],
+      "allowedVersions": "<=1.2026.9",
+      "automerge": false
+    },
+    {
       "description": "Label Java packages",
       "matchCategories": ["java"],
       "addLabels": ["lang: java"]
