@@ -462,7 +462,7 @@ jobs:
           echo "Waiting up to 90s for Spring Boot to boot..."
           end=$((SECONDS + 90))
           while [ $SECONDS -lt $end ]; do
-            if docker logs "${SVC}-smoke" 2>&1 | grep -qE 'Started [A-Z][a-zA-Z]+Application in|Tomcat started on port|Netty started on port'; then
+            if grep -qE 'Started [A-Z][a-zA-Z]+Application in|Tomcat started on port|Netty started on port' <<<"$(docker logs "${SVC}-smoke" 2>&1)"; then
               echo "PASS: ${SVC} container booted Spring Boot successfully"
               docker rm -f "${SVC}-smoke" >/dev/null
               exit 0
@@ -669,7 +669,7 @@ jobs:
           echo "Waiting up to 90s for Spring Boot to boot..."
           end=$((SECONDS + 90))
           while [ $SECONDS -lt $end ]; do
-            if docker logs "${SVC}-smoke" 2>&1 | grep -qE 'Started [A-Z][a-zA-Z]+Application in|Tomcat started on port|Netty started on port'; then
+            if grep -qE 'Started [A-Z][a-zA-Z]+Application in|Tomcat started on port|Netty started on port' <<<"$(docker logs "${SVC}-smoke" 2>&1)"; then
               echo "PASS: ${SVC} container booted Spring Boot successfully"
               docker rm -f "${SVC}-smoke" >/dev/null
               exit 0
