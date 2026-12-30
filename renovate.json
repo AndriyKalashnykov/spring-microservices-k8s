@@ -129,11 +129,6 @@
       "groupName": "Micrometer"
     },
     {
-      "description": "Group BouncyCastle dependencies (bcpkix/bcutil/bcprov pinned together to address transitive CVEs from io.kubernetes:client-java; keep all three on the same version)",
-      "matchPackageNames": ["/^org\\.bouncycastle:/"],
-      "groupName": "BouncyCastle"
-    },
-    {
       "description": "Group the mongo image bump across the k8s manifest (kubernetes manager) and the Testcontainers + docs regex managers into one PR so the version stays consistent everywhere. Constrained to the 8.0 LTS line (EOL 2029-10-31) via allowedVersions: Renovate lands 8.0.x security patches but never jumps to a short-lived rapid-release line (8.1/8.2/8.3/8.4). See CLAUDE.md upgrade backlog #5.",
       "matchDatasources": ["docker"],
       "matchPackageNames": ["mongo"],
@@ -150,13 +145,6 @@
       "matchDatasources": ["docker"],
       "matchPackageNames": ["eclipse-temurin"],
       "allowedVersions": "/^25\\./"
-    },
-    {
-      "description": "Do not automerge the CVE-override pins (BouncyCastle) — these sit in <dependencyManagement> as a deliberate CVE-fix floor and must be reviewed by hand and removed once the Spring Boot BOM catches up (see CLAUDE.md upgrade backlog). jackson-core override removed once the Boot 4.1.0 BOM reached 3.1.4 (>= the GHSA-2m67-wjpj-xhg9 fix floor); tomcat-embed-core override removed once the Boot 4.1.0 BOM reached 11.0.22 (CVE-2026-34483/34486/34487 fix floor).",
-      "matchPackageNames": [
-        "/^org\\.bouncycastle:/"
-      ],
-      "automerge": false
     },
     {
       "description": "Hold .mise.toml tool bumps 3 days so the upstream release artifact that mise installs is published before the PR opens (tag-before-release-publish trap; partial buffer — the real backstop is the required ci-pass check). Scoped to the custom.regex manager + .mise.toml file because the mise manager is NOT enabled (.mise.toml is tracked via custom.regex); a matchManagers:[\"mise\"] rule would be inert config.",
